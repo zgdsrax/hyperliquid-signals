@@ -1,0 +1,40 @@
+# Hyperliquid Signals Configuration
+
+# Coins to monitor (empty = auto from exchange)
+monitoring:
+  coins: []  # Leave empty for auto, or ["BTC", "ETH", "SOL", "HYPE"]
+  
+# Indicator settings
+indicators:
+  rsi:
+    period: 14
+    overbought: 70
+    oversold: 30
+  
+  volume:
+    lookback: 20
+    spike_threshold: 3.0  # 3x average
+    dump_threshold: 0.3   # 30% of average
+  
+  macd:
+    fast_period: 12
+    slow_period: 26
+    signal_period: 9
+  
+  bollinger:
+    period: 20
+    std_dev: 2.0
+  
+  atr:
+    period: 14
+    spike_threshold: 2.0  # 2x average ATR
+  
+  price_change:
+    pump_threshold: 10.0   # 10%
+    dump_threshold: -10.0  # -10%
+    lookback_hours: 24
+
+# Alert settings
+alerts:
+  cooldown_seconds: 300  # 5 min between same signal
+  severity_filter: "LOW"  # Send all, or "MEDIUM", "HIGH", "EXTREME"
